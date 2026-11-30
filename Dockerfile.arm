@@ -4,10 +4,13 @@ USER root
 WORKDIR /fluentd
 
 COPY Gemfile* /fluentd/
-RUN buildDeps="sudo make gcc g++ libc-dev ruby-dev" \
+RUN buildDeps="sudo make gcc g++ libc-dev ruby-dev git" \
  && apt-get update \
  && apt-get install -y --no-install-recommends $buildDeps libjemalloc2 \
  && bundle install --gemfile=/fluentd/Gemfile --path=/fluentd/vendor/bundle \
+ && git clone -q https://github.com/logzio/fluent-plugin-logzio.git /tmp/fluent-plugin-logzio \
+ && git -C /tmp/fluent-plugin-logzio checkout -q 060a1c0 \
+ && (cd /tmp/fluent-plugin-logzio && gem build fluent-plugin-logzio.gemspec && gem install --no-document fluent-plugin-logzio-0.2.3.gem) \
  && sudo gem sources --clear-all \
  && SUDO_FORCE_REMOVE=yes \
     apt-get purge -y --auto-remove \
