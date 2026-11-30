@@ -40,7 +40,7 @@ jobs:
           # Docker tags based on the following events/attributes
 
       - name: Build and push amd64
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64
@@ -51,7 +51,7 @@ jobs:
           provenance: mode=max
 
       - name: Build and push amd64 latest
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64
@@ -62,7 +62,7 @@ jobs:
           provenance: mode=max
 
       - name: Build and push arm64 latest
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Dockerfile.arm
@@ -74,7 +74,7 @@ jobs:
           provenance: mode=max
 
       - name: Build and push arm64
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Dockerfile.arm
