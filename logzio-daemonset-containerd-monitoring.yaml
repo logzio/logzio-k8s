@@ -77,7 +77,7 @@ spec:
               mountPath: /fluentd/etc
       containers:
       - name: fluentd
-        image: logzio/logzio-fluentd:1.5.7
+        image: logzio/logzio-fluentd:1.6.0
         ports:
         - name: metrics
           containerPort: 24231

@@ -1,4 +1,4 @@
-FROM fluent/fluentd-kubernetes-daemonset:v1.19.4-debian-logzio-amd64-1.1
+FROM logzio/fluentd-kubernetes-daemonset:v1.20.1-debian-logzio-amd64-1.2
 
 USER root
 WORKDIR /fluentd
