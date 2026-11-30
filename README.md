@@ -215,6 +215,8 @@ These templates collects and exposes fluentd metrics on port `24231`, `/metrics`
 
 ### Changelog
 **logzio/logzio-fluentd**:
+- **1.6.0**:
+  - Upgrade base image to fluentd `v1.20.1` with Ruby `3.4.13`.
 - **1.5.7**:
   - Upgrade amd image to `v1.19.4-debian-logzio-amd64-1.1`.
   - Upgrade arm image to `v1.19.4-debian-logzio-arm64-1.1`.
